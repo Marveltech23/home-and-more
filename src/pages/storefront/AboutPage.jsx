@@ -1,177 +1,201 @@
 import { Link } from 'react-router-dom';
 import {
-  Award,
-  Compass,
-  HeartHandshake,
-  ShieldCheck,
-  Users,
-  Sparkles,
   CheckCircle2,
   Building2,
   Hotel,
   Briefcase,
-  Home,
   Layers,
-  ArrowRight
+  Award,
+  Compass,
+  ShieldCheck,
+  Sparkles,
+  ArrowRight,
 } from 'lucide-react';
 import SectionHeading from '../../components/common/SectionHeading';
 import SEO from '../../components/common/SEO';
 import { WhatsAppIcon } from '../../components/common/BrandIcons';
 import { useStore } from '../../context/StoreContext';
-import { buildWhatsAppLink } from '../../utils/whatsapp';
+import { buildWhatsAppLink, DEFAULT_WHATSAPP_NUMBER } from '../../utils/whatsapp';
 
-const commercialProjects = [
+const craftPillars = [
   {
-    id: 'proj-1',
-    category: 'Hospitality & Hotels',
-    title: 'The Carlton Luxury Suites Fit-Out',
-    location: 'Abuja, Nigeria',
-    scope: '32 Luxury Guest Suites & Penthouse Lounge',
+    icon: Award,
+    title: 'Kiln-Dried Timber & Precision Joinery',
     description:
-      'Engineered and produced custom king channeled headboards, luggage credenzas, sound-dampening acoustic wall panels, and bespoke velvet armchairs for executive suites.',
-    image: '/images/stock/photo-1590490360182-c33d57733427.jpg',
-    tags: ['Bespoke Headboards', 'Lounge Seating', 'Fire-Retardant Fabric'],
+      'Every sofa frame, bed base, and dining structure is engineered from seasoned hardwood and reinforced joinery built for decades of daily comfort.',
   },
   {
-    id: 'proj-2',
-    category: 'Corporate Headquarters',
-    title: 'Apex Financial Services Boardroom & Offices',
-    location: 'Central Business District, Abuja',
-    scope: '18-Seater Boardroom, Executive Suites & Reception Pods',
+    icon: Compass,
+    title: 'Tailored Finishes & Upholstery',
     description:
-      'Crafted a solid teak conference table with integrated pop-up data routing, ergonomic executive leather seating, and custom acoustic privacy dividers for open collaboration zones.',
-    image: '/images/stock/photo-1497366216548-37526070297c.jpg',
-    tags: ['Teak Conference Table', 'Executive Desks', 'Acoustic Partitions'],
+      'Select from curated velvets, textured bouclés, natural wood veneers, sintered marble tops, and brushed metal accents tailored to your palette.',
   },
   {
-    id: 'proj-3',
-    category: 'Luxury Residential',
-    title: 'Maitama Hilltop Private Residence',
-    location: 'Maitama, Abuja',
-    scope: 'Turnkey 7-Bedroom Villa & Outdoor Terrace',
+    icon: ShieldCheck,
+    title: 'Contract-Grade Durability',
     description:
-      'Complete contract manufacturing of custom walk-in architectural wardrobes, a 12-seater solid oak banquet dining table, curved bouclé sectionals, and weather-resistant patio loungers.',
-    image: '/images/stock/photo-1600585154340-be6161a56a0c.jpg',
-    tags: ['Custom Wardrobes', '12-Seater Dining', 'Patio Daybeds'],
+      'High-resilience cushioning, stain-resistant fabrics, and protective finishes ensure every piece looks refined in both private homes and high-traffic commercial spaces.',
   },
   {
-    id: 'proj-4',
-    category: 'Serviced Apartments',
-    title: 'The Terraces Short-Let Development',
-    location: 'Guzape, Abuja',
-    scope: '14 Modern 2-Bedroom Serviced Units',
+    icon: Sparkles,
+    title: 'End-to-End Concierge Care',
     description:
-      'Standardized production of contemporary slate sofas, fluted TV consoles, storage beds, and durable wipe-clean dining sets delivered and assembled on a rapid 3-week timeline.',
-    image: '/images/stock/photo-1555041469-a586c61ea9bc.jpg',
-    tags: ['Turnkey Fit-Out', 'Storage Beds', 'Rapid Deployment'],
+      'From initial space planning and material selection to careful delivery and in-room placement, our team handles every detail with precision.',
+  },
+];
+
+const sectorCapabilities = [
+  {
+    icon: Hotel,
+    title: 'Hotels & Hospitality',
+    description:
+      'Complete guest room packages, oversized acoustic headboards, lobby banquette pods, restaurant dining, and weather-resistant outdoor lounge furniture built to contract-grade durability.',
+    highlights: [
+      'Guest Room Suites & Headboards',
+      'Lobby Banquettes & Lounges',
+      'Restaurant Dining & Outdoor Seating',
+    ],
+  },
+  {
+    icon: Briefcase,
+    title: 'Corporate & Offices',
+    description:
+      'Custom solid teak and walnut conference boardroom tables, ergonomic executive workstations, acoustic breakout booths, and reception visitor seating engineered with clean cable management.',
+    highlights: [
+      'Executive Desks & Workstations',
+      'Boardroom Tables with Cable Routing',
+      'Reception & Breakout Seating',
+    ],
+  },
+  {
+    icon: Layers,
+    title: 'Architect & Developer Fit-Outs',
+    description:
+      'We collaborate closely with architectural firms and interior designers, providing 3D CAD visualization review, custom wood staining, material specification, and rapid batch manufacturing.',
+    highlights: [
+      '3D CAD Review & Specification',
+      'Custom Wood Staining & Swatches',
+      'Reliable Batch Manufacturing',
+    ],
   },
 ];
 
 export default function AboutPage() {
   const { settings } = useStore();
+  const whatsappNumber = settings?.whatsappNumber || DEFAULT_WHATSAPP_NUMBER;
 
-  const whatsAppLink = buildWhatsAppLink(
-    settings.whatsappNumber,
-    'Hello Home & More Furniture, I would like to enquire about your commercial and turnkey project services.'
+  const consultationLink = buildWhatsAppLink(
+    whatsappNumber,
+    'Hello Home & More Furniture, I would like to discuss a residential or commercial furnishing project with your team.'
   );
 
   return (
-    <div className="py-8 sm:py-14 space-y-20">
+    <div className="py-10 sm:py-16 space-y-20">
       <SEO
-        title="About Us | Craftsmanship, Heritage & Turnkey Projects"
-        description="Learn about Home & More Furniture, our timber craftsmanship, Abuja showroom, and bespoke residential & commercial interior design projects."
+        title="About Us | Craftsmanship & Interior Solutions"
+        description="Discover Home & More Furniture — modern luxury furniture crafted for private residences, hotels, corporate offices, and architectural interior fit-outs."
         canonical="/about"
       />
 
-      {/* 1. HERO SECTION */}
+      {/* 1. EDITORIAL HERO */}
       <section className="container-page">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <span className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#F36B0A]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#F36B0A]">
             About Home &amp; More Furniture
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#24150F] tracking-tight leading-tight">
-            Crafting Timeless Furniture For Modern Nigerian Homes &amp; Spaces
+          <h1 className="font-editorial text-3xl sm:text-5xl font-semibold text-[#24150F] tracking-tight leading-[1.15]">
+            Modern Luxury Furniture, Crafted for How You Live &amp; Work
           </h1>
-          <p className="text-base sm:text-lg text-[#82746B] font-medium leading-relaxed">
-            We believe that a well-furnished space elevates every moment of life. Our mission is to blend international design sensibility with authentic local craftsmanship for private homes, luxury hotels, and corporate offices.
+          <p className="text-sm sm:text-base text-[#786B62] leading-relaxed">
+            At Home &amp; More Furniture, we believe great interiors begin with honest materials, sculpted comfort, and enduring craftsmanship. From statement living room sofas and marble TV consoles to executive workspaces and hospitality lounges, every piece is designed to bring warmth, poise, and lasting value to your space.
           </p>
         </div>
 
-        {/* Hero Banner Image */}
-        <div className="mt-10 rounded-3xl overflow-hidden shadow-2xl border border-[#F0DFD1] aspect-[16/8]">
-          <img
-            src="/images/stock/photo-1600585154340-be6161a56a0c.jpg"
-            alt="Home and More Furniture Showroom"
-            className="w-full h-full object-cover"
-          />
+        {/* Showcase Composition */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="lg:col-span-8 rounded-2xl overflow-hidden border border-[#EAE2D9] bg-[#FAF7F3] aspect-[16/9]">
+            <img
+              src="/images/catalog/panda-l-shape-sofa.jpeg"
+              alt="Home & More signature living room sectional sofa"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-4 rounded-2xl overflow-hidden border border-[#EAE2D9] bg-[#FAF7F3] aspect-[16/9] lg:aspect-auto">
+            <img
+              src="/images/catalog/imperial-executive-office-desk-1.jpeg"
+              alt="Home & More luxury executive office desk"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
-      {/* 2. STATS SECTION */}
-      <section className="bg-gradient-to-r from-[#29160D] via-[#3a1a0c] to-[#29160D] text-white py-14">
+      {/* 2. BRAND METRICS BAND */}
+      <section className="bg-[#24150F] text-white py-12 sm:py-14">
         <div className="container-page grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           <div className="space-y-1">
-            <div className="text-3xl sm:text-5xl font-extrabold text-[#F36B0A]">2,800+</div>
-            <p className="text-xs sm:text-sm text-white/80 font-medium">Homes &amp; Offices Furnished</p>
+            <div className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F36B0A]">100%</div>
+            <p className="text-xs sm:text-sm text-white/80">Seasoned Hardwood Frames</p>
           </div>
           <div className="space-y-1">
-            <div className="text-3xl sm:text-5xl font-extrabold text-[#F36B0A]">65+</div>
-            <p className="text-xs sm:text-sm text-white/80 font-medium">Turnkey Hotel &amp; Office Projects</p>
+            <div className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F36B0A]">Bespoke</div>
+            <p className="text-xs sm:text-sm text-white/80">Fabrics, Sizes &amp; Finishes</p>
           </div>
           <div className="space-y-1">
-            <div className="text-3xl sm:text-5xl font-extrabold text-[#F36B0A]">100%</div>
-            <p className="text-xs sm:text-sm text-white/80 font-medium">Kiln-Dried Hardwoods</p>
+            <div className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F36B0A]">Contract</div>
+            <p className="text-xs sm:text-sm text-white/80">Residential &amp; Commercial Grade</p>
           </div>
           <div className="space-y-1">
-            <div className="text-3xl sm:text-5xl font-extrabold text-[#F36B0A]">Abuja</div>
-            <p className="text-xs sm:text-sm text-white/80 font-medium">Central Showroom &amp; Workshop</p>
+            <div className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F36B0A]">Direct</div>
+            <p className="text-xs sm:text-sm text-white/80">Craftsmanship &amp; Installation</p>
           </div>
         </div>
       </section>
 
-      {/* 3. OUR STORY */}
+      {/* 3. WHO WE ARE & WHAT WE CRAFT */}
       <section className="container-page">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <SectionHeading
+              eyebrow="Our Philosophy"
               title="Modern Living. Better You."
-              subtitle="The philosophy behind our craft"
+              subtitle="Designed for comfort, built to endure."
             />
-            <p className="text-sm sm:text-base text-[#24150F]/90 leading-relaxed font-normal">
-              Founded in Abuja, Home &amp; More Furniture was born from a desire to solve a common dilemma: clients shouldn't have to choose between exorbitant imported luxury or flimsy local alternatives.
+            <p className="text-sm sm:text-base text-[#24150F]/85 leading-relaxed">
+              Home &amp; More Furniture bridges contemporary international styling with dedicated in-house craftsmanship. Whether you are furnishing a serene family living room, an intimate dining space, an open-air terrace, or a full-scale hospitality or corporate interior, our collections are curated to feel effortless and timeless.
             </p>
-            <p className="text-sm sm:text-base text-[#24150F]/90 leading-relaxed font-normal">
-              Every sofa frame, dining table, and upholstered bed is constructed using kiln-dried solid teak, treated mahogany, and reinforced steel. We source top-tier fabrics and high-resilience memory foams that withstand daily life while maintaining sculptural beauty.
+            <p className="text-sm sm:text-base text-[#24150F]/85 leading-relaxed">
+              Our catalogue spans luxury sofa sets and modular corner sectionals, plush bedroom suites, architectural center tables, marble and fireplace TV consoles, statement single chairs, dining ensembles, all-weather outdoor furniture, and executive office pieces.
             </p>
 
             <ul className="space-y-2.5 pt-2">
-              <li className="flex items-center gap-2.5 text-sm font-semibold text-[#24150F]">
-                <CheckCircle2 className="w-5 h-5 text-[#F36B0A] shrink-0" />
-                <span>Bespoke customization for room sizes, finishes, and fabrics</span>
+              <li className="flex items-center gap-2.5 text-sm font-medium text-[#24150F]">
+                <CheckCircle2 className="w-4 h-4 text-[#F36B0A] shrink-0" />
+                <span>Custom dimensions, upholstery swatches, and timber stains on request</span>
               </li>
-              <li className="flex items-center gap-2.5 text-sm font-semibold text-[#24150F]">
-                <CheckCircle2 className="w-5 h-5 text-[#F36B0A] shrink-0" />
-                <span>Direct-from-workshop pricing in Nigerian Naira with no middleman markups</span>
+              <li className="flex items-center gap-2.5 text-sm font-medium text-[#24150F]">
+                <CheckCircle2 className="w-4 h-4 text-[#F36B0A] shrink-0" />
+                <span>Direct-from-workshop quality control on every seam and finish</span>
               </li>
-              <li className="flex items-center gap-2.5 text-sm font-semibold text-[#24150F]">
-                <CheckCircle2 className="w-5 h-5 text-[#F36B0A] shrink-0" />
-                <span>White-glove delivery, room placement, and expert installation</span>
+              <li className="flex items-center gap-2.5 text-sm font-medium text-[#24150F]">
+                <CheckCircle2 className="w-4 h-4 text-[#F36B0A] shrink-0" />
+                <span>Dedicated white-glove delivery, room placement, and professional setup</span>
               </li>
             </ul>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div className="rounded-2xl overflow-hidden border border-[#EAE2D9] bg-white aspect-[4/5]">
               <img
-                src="/images/stock/photo-1586023492125-27b2c045efd7.jpg"
-                alt="Accent chair craftsmanship"
+                src="/images/catalog/fino-single-chair-terracotta.jpeg"
+                alt="Handcrafted terracotta tufted accent chairs"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="rounded-2xl overflow-hidden shadow-md aspect-[3/4] translate-y-6">
+            <div className="rounded-2xl overflow-hidden border border-[#EAE2D9] bg-white aspect-[4/5] translate-y-5">
               <img
-                src="/images/stock/photo-1617806118233-18e1de247200.jpg"
-                alt="Dining woodworking"
+                src="/images/catalog/center-table-walnut-sunburst-set.jpeg"
+                alt="Sculptural walnut sunburst center table set"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -179,166 +203,113 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. COMMERCIAL, HOTEL & CORPORATE PROJECTS SECTION */}
-      <section className="container-page space-y-10">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F36B0A] bg-[#FFF3EA] px-3 py-1 rounded-full border border-[#F36B0A]/30 mb-3">
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Commercial &amp; Contract Manufacturing</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#24150F] tracking-tight">
-            Turnkey Projects: Hotels, Corporate Offices &amp; Developments
-          </h2>
-          <p className="text-sm sm:text-base text-[#82746B] mt-2 leading-relaxed">
-            Beyond private residences, Home &amp; More Furniture is the chosen manufacturing and fit-out partner for top Nigerian hospitality groups, corporate headquarters, and luxury property developers.
-          </p>
-        </div>
-
-        {/* 3 Pillar Capabilities Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="card p-6 bg-white border border-[#F0DFD1] rounded-3xl space-y-3 hover:shadow-card-hover transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF3EA] text-[#F36B0A] flex items-center justify-center border border-[#F36B0A]/20">
-              <Hotel className="w-6 h-6" />
+      {/* 4. COMMERCIAL, HOSPITALITY & CORPORATE SOLUTIONS */}
+      <section className="bg-[#FAF7F3] border-y border-[#EAE2D9] py-16 sm:py-20">
+        <div className="container-page space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#F36B0A]">
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Commercial &amp; Interior Partnerships</span>
             </div>
-            <h3 className="font-bold text-lg text-[#24150F]">Hotels &amp; Hospitality</h3>
-            <p className="text-xs sm:text-sm text-[#82746B] leading-relaxed">
-              Complete guest room packages, oversized acoustic headboards, lobby banquette pods, restaurant dining, and weather-resistant outdoor lounge furniture built to contract-grade durability.
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#24150F] tracking-tight">
+              Furnishing Hotels, Corporate Offices &amp; Architectural Spaces
+            </h2>
+            <p className="text-sm sm:text-base text-[#786B62] leading-relaxed">
+              Beyond private homes, we partner with hospitality brands, corporate organizations, architects, and property developers to manufacture and deliver cohesive, contract-grade furniture tailored to every brief.
             </p>
           </div>
 
-          <div className="card p-6 bg-white border border-[#F0DFD1] rounded-3xl space-y-3 hover:shadow-card-hover transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF3EA] text-[#F36B0A] flex items-center justify-center border border-[#F36B0A]/20">
-              <Briefcase className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-lg text-[#24150F]">Corporate &amp; Offices</h3>
-            <p className="text-xs sm:text-sm text-[#82746B] leading-relaxed">
-              Custom solid teak and walnut conference boardroom tables, ergonomic executive workstations, acoustic breakout booths, and reception visitor seating engineered with clean cable management.
-            </p>
-          </div>
-
-          <div className="card p-6 bg-white border border-[#F0DFD1] rounded-3xl space-y-3 hover:shadow-card-hover transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF3EA] text-[#F36B0A] flex items-center justify-center border border-[#F36B0A]/20">
-              <Layers className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-lg text-[#24150F]">Architect &amp; Developer Fit-Outs</h3>
-            <p className="text-xs sm:text-sm text-[#82746B] leading-relaxed">
-              We collaborate closely with architectural firms and interior designers, providing 3D CAD visualization review, custom wood staining, material specification, and rapid batch manufacturing.
-            </p>
-          </div>
-        </div>
-
-        {/* Featured Projects Portfolio Grid */}
-        <div className="space-y-6 pt-4">
-          <SectionHeading
-            title="Featured Turnkey Case Studies"
-            subtitle="A glimpse into recent spaces furnished by our Abuja project division"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {commercialProjects.map((proj) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {sectorCapabilities.map(({ icon: Icon, title, description, highlights }) => (
               <div
-                key={proj.id}
-                className="card overflow-hidden rounded-3xl bg-white border border-[#F0DFD1] flex flex-col justify-between hover:shadow-card-hover group transition-all duration-300"
+                key={title}
+                className="p-6 sm:p-7 bg-white border border-[#EAE2D9] rounded-2xl flex flex-col justify-between space-y-5 hover:border-[#D9CBBF] hover:shadow-card-hover transition-all"
               >
-                <div className="aspect-[16/10] overflow-hidden relative">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-[#29160D]/85 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full border border-white/20">
-                      {proj.category}
-                    </span>
+                <div className="space-y-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#FFF3EA] text-[#F36B0A] flex items-center justify-center border border-[#F36B0A]/20">
+                    <Icon className="w-5 h-5" />
                   </div>
+                  <h3 className="font-editorial text-xl font-semibold text-[#24150F]">
+                    {title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#786B62] leading-relaxed">
+                    {description}
+                  </p>
                 </div>
 
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="text-xs font-semibold text-[#F36B0A]">
-                      {proj.location} • {proj.scope}
-                    </div>
-                    <h3 className="text-xl font-bold text-[#24150F] group-hover:text-[#F36B0A] transition-colors">
-                      {proj.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#82746B] leading-relaxed">
-                      {proj.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-[#F0DFD1] flex flex-wrap gap-1.5">
-                    {proj.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="bg-[#FFFAF5] text-[#24150F] text-[10px] font-semibold px-2.5 py-1 rounded-md border border-[#F0DFD1]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <ul className="pt-4 border-t border-[#EAE2D9] space-y-1.5">
+                  {highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2 text-xs font-medium text-[#24150F]"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F36B0A] shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. COMMERCIAL CONTRACT CONSULTATION CTA */}
-      <section className="container-page">
-        <div className="rounded-3xl bg-gradient-to-br from-[#29160D] via-[#3a1a0c] to-[#29160D] text-white p-8 sm:p-12 shadow-xl border border-orange-500/20 flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="space-y-2 text-center lg:text-left max-w-xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F36B0A]">
-              Commercial Inquiries &amp; Tenders
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Planning a Hotel, Office or Turnkey Residential Project?
-            </h3>
-            <p className="text-sm text-white/80 leading-relaxed">
-              Our project directors provide commercial quantity pricing, customized finish samples, and dedicated on-site installation timelines in Abuja and nationwide.
-            </p>
-          </div>
+      {/* 5. CRAFTSMANSHIP STANDARDS */}
+      <section className="container-page space-y-10">
+        <SectionHeading
+          align="center"
+          eyebrow="The Home & More Standard"
+          title="Built With Intention From Frame to Finish"
+          subtitle="Four pillars that guide every residential and commercial piece we produce."
+        />
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
-            <a
-              href={whatsAppLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp text-sm py-3 px-6 shadow-md"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {craftPillars.map(({ icon: Icon, title, description }) => (
+            <div
+              key={title}
+              className="p-6 rounded-2xl bg-white border border-[#EAE2D9] space-y-3"
             >
-              <WhatsAppIcon className="w-5 h-5 fill-white" />
-              <span>Discuss Commercial Project</span>
-            </a>
-            <Link
-              to="/contact"
-              className="px-6 py-3 rounded-full border border-white/20 bg-white/10 hover:bg-white hover:text-[#29160D] text-sm font-semibold text-white transition-all"
-            >
-              Submit Project Tender
-            </Link>
-          </div>
+              <div className="w-10 h-10 rounded-xl bg-[#FAF7F3] border border-[#EAE2D9] text-[#F36B0A] flex items-center justify-center">
+                <Icon className="w-5 h-5" />
+              </div>
+              <h3 className="font-semibold text-sm sm:text-base text-[#24150F]">{title}</h3>
+              <p className="text-xs text-[#786B62] leading-relaxed">{description}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* 6. ABUJA SHOWROOM & FACTORY LOCATION */}
+      {/* 6. CONSULTATION & CATALOG CTA */}
       <section className="container-page">
-        <div className="rounded-3xl bg-gradient-to-br from-[#FFF3EA] via-white to-[#F8EBDD] border border-[#F0DFD1] p-8 sm:p-12 text-center max-w-3xl mx-auto shadow-sm space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#24150F]">
-            Visit Our Abuja Showroom &amp; Factory Workshop
-          </h2>
-          <p className="text-sm sm:text-base text-[#82746B] max-w-xl mx-auto">
-            Experience our craftsmanship in person. Visit our luxury showroom at <strong>204 Pa Michael Imoudu Ave, 3rd Avenue Gwarinpa, Abuja</strong> or our state-of-the-art joinery factory at <strong>Plot D10 Zauda Pazeri Dei-Dei, Abuja</strong>. Test cushion resilience, review timber finishes, inspect porcelain tiles, and consult directly with our design architects.
-          </p>
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="rounded-2xl bg-[#24150F] text-white p-8 sm:p-12 border border-[#3B2419] flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="space-y-2.5 text-center lg:text-left max-w-xl">
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F36B0A]">
+              Start Your Space Transformation
+            </span>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-white leading-tight">
+              Furnishing a Home, Hotel, or Executive Workspace?
+            </h2>
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+              Speak directly with our design and production team for custom finish options, volume pricing, or personalized furniture recommendations.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3.5 shrink-0">
             <a
-              href={buildWhatsAppLink(settings.whatsappNumber, 'Hello Home & More, I would like to book an in-person showroom consultation.')}
+              href={consultationLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-whatsapp text-sm py-3 px-6 shadow-md"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1EAA52] hover:bg-[#179045] text-white text-xs sm:text-sm font-semibold py-3 px-6 shadow-md transition-colors"
             >
-              <WhatsAppIcon className="w-5 h-5 fill-white" />
-              <span>Book Showroom Visit on WhatsApp</span>
+              <WhatsAppIcon className="w-4 h-4 fill-white" />
+              <span>Chat With Our Team</span>
             </a>
-            <Link to="/contact" className="btn-secondary text-sm py-3 px-6">
-              View Address &amp; Directions
+            <Link
+              to="/shop"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F36B0A] hover:bg-[#D94D00] text-white text-xs sm:text-sm font-semibold py-3 px-6 transition-colors"
+            >
+              <span>Explore Collection</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
