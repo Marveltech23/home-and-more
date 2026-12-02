@@ -37,11 +37,17 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+    background-color: #1c100b;
   }
   body {
     background-color: var(--color-cream);
     color: var(--color-text);
     font-family: var(--font-sans);
+    overscroll-behavior: none;
+    overscroll-behavior-y: none;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
