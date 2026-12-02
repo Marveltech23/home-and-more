@@ -4,7 +4,20 @@
 
 const IMAGE_CACHE_NAME = 'hm-image-cache-v1';
 
-const IMAGE_EXTENSIONS = /\.(jpe?g|png|webp|gif|avif|svg)(\?.*)?$/i;
+const IMAGE_EXTENSIONS = /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i;
+
+function isSafePrecacheUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') return false;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('//')) return false;
+  if (trimmed.startsWith('/images/')) return true;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' && IMAGE_EXTENSIONS.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
 
 function isImageRequest(request, url) {
   if (request.method !== 'GET') return false;
@@ -43,9 +56,7 @@ self.addEventListener('message', (event) => {
 
 async function precacheImageUrls(urls) {
   const cache = await caches.open(IMAGE_CACHE_NAME);
-  const uniqueUrls = Array.from(
-    new Set(urls.filter((u) => typeof u === 'string' && u.trim() && !u.startsWith('data:')))
-  );
+  const uniqueUrls = Array.from(new Set(urls.filter(isSafePrecacheUrl)));
 
   // Batch in small groups so we never congest a slow user connection
   const BATCH_SIZE = 4;

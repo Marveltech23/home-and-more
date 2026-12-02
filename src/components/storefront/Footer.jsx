@@ -5,6 +5,7 @@ import { FacebookIcon, InstagramIcon, YouTubeIcon, WhatsAppIcon } from '../commo
 import { useStore } from '../../context/StoreContext';
 import { categories as initialCategories } from '../../data/categories';
 import { buildWhatsAppLink, DEFAULT_WHATSAPP_NUMBER } from '../../utils/whatsapp';
+import { sanitizeUrl } from '../../utils/security';
 
 const quickLinks = [
   { label: 'Home', to: '/' },
@@ -39,9 +40,9 @@ export default function Footer({ settings: propSettings }) {
   );
 
   const social = [
-    { label: 'Facebook', href: settings.social?.facebook || 'https://facebook.com/homeandmorefurniture', Icon: FacebookIcon },
-    { label: 'Instagram', href: settings.social?.instagram || 'https://instagram.com/homeandmorefurniture', Icon: InstagramIcon },
-    { label: 'YouTube', href: settings.social?.youtube || 'https://youtube.com/@homeandmorefurniture', Icon: YouTubeIcon },
+    { label: 'Facebook', href: sanitizeUrl(settings.social?.facebook, 'https://facebook.com/homeandmorefurniture'), Icon: FacebookIcon },
+    { label: 'Instagram', href: sanitizeUrl(settings.social?.instagram, 'https://instagram.com/homeandmorefurniture'), Icon: InstagramIcon },
+    { label: 'YouTube', href: sanitizeUrl(settings.social?.youtube, 'https://youtube.com/@homeandmorefurniture'), Icon: YouTubeIcon },
     { label: 'WhatsApp', href: whatsAppLink, Icon: WhatsAppIcon },
   ];
 

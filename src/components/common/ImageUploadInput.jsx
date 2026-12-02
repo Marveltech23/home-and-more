@@ -22,11 +22,32 @@ export default function ImageUploadInput({
   const [fileName, setFileName] = useState('');
   const [fileSize, setFileSize] = useState('');
 
+  const ALLOWED_IMAGE_TYPES = new Set([
+    'image/jpeg',
+    'image/jpg',
+    'image/png',
+    'image/webp',
+    'image/avif',
+    'image/gif',
+  ]);
+  const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+
   const processFile = async (file) => {
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      addToast({ message: 'Please select a valid image file (PNG, JPG, WEBP)', type: 'error' });
+    if (!ALLOWED_IMAGE_TYPES.has(file.type.toLowerCase())) {
+      addToast({
+        message: 'Unsupported format. Please upload a PNG, JPG, WEBP, AVIF, or GIF image (SVG is blocked for security).',
+        type: 'error',
+      });
+      return;
+    }
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      addToast({
+        message: 'Image file is too large (max 10 MB). Please choose a smaller file.',
+        type: 'error',
+      });
       return;
     }
 
@@ -134,7 +155,7 @@ export default function ImageUploadInput({
           <input
             ref={fileInputRef}
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
             onChange={handleFileChange}
             className="hidden"
           />
