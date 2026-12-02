@@ -1,18 +1,44 @@
-import { useState, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useState, useMemo, useEffect } from 'react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { LayoutGrid, Columns2, Columns3 } from 'lucide-react';
 import ProductCard from '../../components/storefront/ProductCard';
 import EmptyState from '../../components/common/EmptyState';
 import SEO from '../../components/common/SEO';
 import { useStore } from '../../context/StoreContext';
 import { categories as initialCategories } from '../../data/categories';
+import { SOFA_SUBCATEGORIES, getSofaSubcategory } from '../../utils/sofaSubcategory';
 
 export default function CategoryPage() {
   const { slug } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { categories, products, settings, getCategoryBySlug } = useStore();
 
   const [sortBy, setSortBy] = useState('featured');
   const [gridCols, setGridCols] = useState(4); // 2 | 3 | 4
+
+  const isSofaCategory = slug === 'sofa-sets';
+  const urlType = searchParams.get('type');
+  const [sofaFilter, setSofaFilter] = useState(
+    urlType === 'l-shape' || urlType === '8-seater-3311' ? urlType : 'all'
+  );
+
+  useEffect(() => {
+    if (!isSofaCategory) {
+      setSofaFilter('all');
+      return;
+    }
+    const next = searchParams.get('type');
+    setSofaFilter(next === 'l-shape' || next === '8-seater-3311' ? next : 'all');
+  }, [slug, searchParams, isSofaCategory]);
+
+  const handleSofaFilterChange = (nextType) => {
+    setSofaFilter(nextType);
+    if (nextType === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ type: nextType });
+    }
+  };
 
   const pricesEnabled = settings?.showPrices !== false;
   const category = getCategoryBySlug(slug);
@@ -37,6 +63,27 @@ export default function CategoryPage() {
         return 0;
       });
   }, [products, slug, sortBy, pricesEnabled]);
+
+  const lShapeSofas = useMemo(
+    () =>
+      isSofaCategory
+        ? categoryProducts.filter((p) => getSofaSubcategory(p) === 'l-shape')
+        : [],
+    [categoryProducts, isSofaCategory]
+  );
+
+  const eightSeaterSofas = useMemo(
+    () =>
+      isSofaCategory
+        ? categoryProducts.filter((p) => getSofaSubcategory(p) === '8-seater-3311')
+        : [],
+    [categoryProducts, isSofaCategory]
+  );
+
+  const displayedProducts = useMemo(() => {
+    if (!isSofaCategory || sofaFilter === 'all') return categoryProducts;
+    return sofaFilter === 'l-shape' ? lShapeSofas : eightSeaterSofas;
+  }, [isSofaCategory, sofaFilter, categoryProducts, lShapeSofas, eightSeaterSofas]);
 
   if (!category) {
     return (
@@ -128,10 +175,49 @@ export default function CategoryPage() {
         })}
       </div>
 
+      {/* Sofa Sets Sub-Category Switcher (L-Shape vs 8-Seater 3-3-1-1) */}
+      {isSofaCategory && (
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-7">
+          <button
+            type="button"
+            onClick={() => handleSofaFilterChange('all')}
+            className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+              sofaFilter === 'all'
+                ? 'bg-[#F36B0A] text-white shadow-xs'
+                : 'bg-[#FAF7F3] text-[#24150F] border border-[#EAE2D9] hover:border-[#F36B0A] hover:text-[#F36B0A]'
+            }`}
+          >
+            All Sofa Sets ({categoryProducts.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSofaFilterChange('l-shape')}
+            className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+              sofaFilter === 'l-shape'
+                ? 'bg-[#F36B0A] text-white shadow-xs'
+                : 'bg-[#FAF7F3] text-[#24150F] border border-[#EAE2D9] hover:border-[#F36B0A] hover:text-[#F36B0A]'
+            }`}
+          >
+            L-Shape Sofas ({lShapeSofas.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSofaFilterChange('8-seater-3311')}
+            className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+              sofaFilter === '8-seater-3311'
+                ? 'bg-[#F36B0A] text-white shadow-xs'
+                : 'bg-[#FAF7F3] text-[#24150F] border border-[#EAE2D9] hover:border-[#F36B0A] hover:text-[#F36B0A]'
+            }`}
+          >
+            8-Seater Sofa Sets (3-3-1-1) ({eightSeaterSofas.length})
+          </button>
+        </div>
+      )}
+
       {/* Baffi-Style Showroom Toolbar (Count | View Columns | Sort) */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-7 pb-4 border-b border-[#EAE2D9]">
         <span className="text-xs font-semibold text-[#786B62] uppercase tracking-wider">
-          {categoryProducts.length} {categoryProducts.length === 1 ? 'Piece' : 'Pieces'} Available
+          {displayedProducts.length} {displayedProducts.length === 1 ? 'Piece' : 'Pieces'} Available
         </span>
 
         <div className="flex items-center gap-4">
@@ -181,16 +267,52 @@ export default function CategoryPage() {
       </div>
 
       {/* Products Grid */}
-      {categoryProducts.length === 0 ? (
+      {displayedProducts.length === 0 ? (
         <EmptyState
           title={`No ${category.name} in stock right now`}
           message="We are currently crafting new arrivals for this department. Message us on WhatsApp for bespoke orders."
           actionLabel="Browse Other Categories"
           actionTo="/shop"
         />
+      ) : isSofaCategory && sofaFilter === 'all' ? (
+        <div className="space-y-14">
+          {[
+            { meta: SOFA_SUBCATEGORIES[0], items: lShapeSofas },
+            { meta: SOFA_SUBCATEGORIES[1], items: eightSeaterSofas },
+          ]
+            .filter((group) => group.items.length > 0)
+            .map(({ meta, items }) => (
+              <section key={meta.id} className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#EAE2D9]">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F36B0A]">
+                      Sofa Sets Collection
+                    </span>
+                    <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#24150F] mt-0.5">
+                      {meta.label}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#786B62] mt-1">{meta.subtitle}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSofaFilterChange(meta.id)}
+                    className="text-xs font-bold text-[#F36B0A] hover:underline self-start sm:self-end shrink-0"
+                  >
+                    View Only {meta.shortLabel} ({items.length})
+                  </button>
+                </div>
+
+                <div className={`grid ${gridClass} gap-5`}>
+                  {items.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              </section>
+            ))}
+        </div>
       ) : (
         <div className={`grid ${gridClass} gap-5`}>
-          {categoryProducts.map((product) => (
+          {displayedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>

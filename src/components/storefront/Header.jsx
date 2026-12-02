@@ -249,15 +249,34 @@ export default function Header() {
 
                       <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                         {activeCategories.map((cat) => (
-                          <Link
-                            key={cat.id}
-                            to={`/category/${cat.slug}`}
-                            onClick={() => setMegaMenuOpen(false)}
-                            className="py-1.5 px-2 rounded-lg text-xs font-medium text-[#24150F] hover:bg-[#FAF7F3] hover:text-[#F36B0A] transition-colors flex items-center justify-between group"
-                          >
-                            <span>{cat.name}</span>
-                            <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#F36B0A]" />
-                          </Link>
+                          <div key={cat.id} className="space-y-0.5">
+                            <Link
+                              to={`/category/${cat.slug}`}
+                              onClick={() => setMegaMenuOpen(false)}
+                              className="py-1.5 px-2 rounded-lg text-xs font-medium text-[#24150F] hover:bg-[#FAF7F3] hover:text-[#F36B0A] transition-colors flex items-center justify-between group"
+                            >
+                              <span>{cat.name}</span>
+                              <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#F36B0A]" />
+                            </Link>
+                            {cat.slug === 'sofa-sets' && (
+                              <div className="pl-3 pb-1 flex flex-col gap-0.5 border-l border-[#EAE2D9] ml-2">
+                                <Link
+                                  to="/category/sofa-sets?type=l-shape"
+                                  onClick={() => setMegaMenuOpen(false)}
+                                  className="py-0.5 px-2 text-[11px] font-medium text-[#786B62] hover:text-[#F36B0A] transition-colors"
+                                >
+                                  L-Shape Sofas
+                                </Link>
+                                <Link
+                                  to="/category/sofa-sets?type=8-seater-3311"
+                                  onClick={() => setMegaMenuOpen(false)}
+                                  className="py-0.5 px-2 text-[11px] font-medium text-[#786B62] hover:text-[#F36B0A] transition-colors"
+                                >
+                                  8-Seater (3-3-1-1)
+                                </Link>
+                              </div>
+                            )}
+                          </div>
                         ))}
                       </div>
                     </div>
@@ -385,14 +404,33 @@ export default function Header() {
             {/* Mobile Categories Grid */}
             <div className="grid grid-cols-2 gap-1.5 pl-3 py-2 border-l-2 border-[#EAE2D9]">
               {activeCategories.map((c) => (
-                <Link
-                  key={c.id}
-                  to={`/category/${c.slug}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-1 text-xs font-medium text-[#786B62] hover:text-[#F36B0A]"
-                >
-                  {c.name}
-                </Link>
+                <div key={c.id} className={c.slug === 'sofa-sets' ? 'col-span-2 pb-1' : ''}>
+                  <Link
+                    to={`/category/${c.slug}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-1 text-xs font-medium text-[#786B62] hover:text-[#F36B0A] block"
+                  >
+                    {c.name}
+                  </Link>
+                  {c.slug === 'sofa-sets' && (
+                    <div className="flex flex-wrap gap-2 mt-1 pl-2">
+                      <Link
+                        to="/category/sofa-sets?type=l-shape"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="px-2.5 py-0.5 rounded-full bg-[#FAF7F3] border border-[#EAE2D9] text-[11px] font-semibold text-[#24150F] hover:border-[#F36B0A] hover:text-[#F36B0A]"
+                      >
+                        L-Shape Sofas
+                      </Link>
+                      <Link
+                        to="/category/sofa-sets?type=8-seater-3311"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="px-2.5 py-0.5 rounded-full bg-[#FAF7F3] border border-[#EAE2D9] text-[11px] font-semibold text-[#24150F] hover:border-[#F36B0A] hover:text-[#F36B0A]"
+                      >
+                        8-Seater (3-3-1-1)
+                      </Link>
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
 

@@ -21,6 +21,7 @@ import ImageUploadInput from '../../components/common/ImageUploadInput';
 import { useStore } from '../../context/StoreContext';
 import { formatNaira } from '../../utils/format';
 import { isProductPriceVisible } from '../../utils/whatsapp';
+import { getSofaSubcategory, applySofaSubcategoryTagline } from '../../utils/sofaSubcategory';
 
 const PRESET_IMAGES = [
   '/images/stock/photo-1555041469-a586c61ea9bc.jpg',
@@ -69,6 +70,8 @@ export default function ProductManagement() {
   const [name, setName] = useState('');
   const [sku, setSku] = useState('');
   const [categorySlug, setCategorySlug] = useState(categories[0]?.slug || 'sofa-sets');
+  const [sofaSubcategory, setSofaSubcategory] = useState('8-seater-3311');
+  const [existingTagline, setExistingTagline] = useState('');
   const [price, setPrice] = useState('');
   const [discountPrice, setDiscountPrice] = useState('');
   const [stock, setStock] = useState('5');
@@ -101,6 +104,8 @@ export default function ProductManagement() {
     setName('');
     setSku(`HM-${Math.floor(100 + Math.random() * 900)}`);
     setCategorySlug(categories[0]?.slug || 'sofa-sets');
+    setSofaSubcategory('8-seater-3311');
+    setExistingTagline('');
     setPrice('');
     setDiscountPrice('');
     setStock('5');
@@ -119,6 +124,8 @@ export default function ProductManagement() {
     setName(p.name);
     setSku(p.sku);
     setCategorySlug(p.categorySlug);
+    setSofaSubcategory(getSofaSubcategory(p));
+    setExistingTagline(p.tagline || '');
     setPrice(String(p.price));
     setDiscountPrice(p.discountPrice ? String(p.discountPrice) : '');
     setStock(String(p.stock));
@@ -138,6 +145,11 @@ export default function ProductManagement() {
       name: name.trim(),
       sku: sku.trim(),
       categorySlug,
+      ...(categorySlug === 'sofa-sets'
+        ? {
+            tagline: applySofaSubcategoryTagline(existingTagline, sofaSubcategory),
+          }
+        : {}),
       price: Number(price) || 0,
       discountPrice: discountPrice ? Number(discountPrice) : null,
       stock: Number(stock),
@@ -486,6 +498,23 @@ export default function ProductManagement() {
               />
             </div>
           </div>
+
+          {/* Sofa Sets Sub-Category Selector (L-Shape vs 8-Seater 3-3-1-1) */}
+          {categorySlug === 'sofa-sets' && (
+            <div className="p-3.5 rounded-xl bg-[#FAF7F3] border border-[#EAE2D9]">
+              <label className="block text-xs font-bold uppercase text-[#24150F] mb-1.5">
+                Sofa Sub-Category (Storefront Section) *
+              </label>
+              <select
+                value={sofaSubcategory}
+                onChange={(e) => setSofaSubcategory(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#F0DFD1] text-xs sm:text-sm focus:outline-none focus:border-[#F36B0A] bg-white font-semibold text-[#24150F]"
+              >
+                <option value="l-shape">L-Shape Sofas</option>
+                <option value="8-seater-3311">8-Seater Sofa Sets (3-3-1-1)</option>
+              </select>
+            </div>
+          )}
 
           {/* Row 3: Price and Discount Price */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
